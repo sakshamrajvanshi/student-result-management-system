@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Result Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 420px;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      border: none;
+      color: white;
+      font-size: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      white-space: pre-line;
+      display: none;
+    }
+
+    .pass {
+      background: #e6fffa;
+      color: #065f46;
+      border-left: 5px solid #10b981;
+    }
+
+    .fail {
+      background: #fff5f5;
+      color: #7f1d1d;
+      border-left: 5px solid #ef4444;
+    }
+
+    .error {
+      background: #fff7ed;
+      color: #9a3412;
+      border-left: 5px solid #f97316;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Student Result Management</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="number" id="marks1" placeholder="Marks Subject 1">
+    <input type="number" id="marks2" placeholder="Marks Subject 2">
+    <input type="number" id="marks3" placeholder="Marks Subject 3">
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calculateResult() {
+      const name = document.getElementById("name").value.trim();
+      const m1 = Number(document.getElementById("marks1").value);
+      const m2 = Number(document.getElementById("marks2").value);
+      const m3 = Number(document.getElementById("marks3").value);
+      const output = document.getElementById("output");
+
+      output.style.display = "block";
+      output.className = "result";
+
+      if (!name || m1 < 0 || m2 < 0 || m3 < 0) {
+        output.classList.add("error");
+        output.innerText = "Please enter valid details in all fields.";
+        return;
+      }
+
+      const total = m1 + m2 + m3;
+      const percentage = (total / 300) * 100;
+      const status = percentage >= 40 ? "Pass" : "Fail";
+
+      if (status === "Pass") {
+        output.classList.add("pass");
+      } else {
+        output.classList.add("fail");
+      }
+
+      output.innerText =
+        `Name: ${name}
+Total Marks: ${total}
+Percentage: ${percentage.toFixed(2)}%
+Result: ${status}`;
+    }
+  </script>
+
+</body>
+</html>
